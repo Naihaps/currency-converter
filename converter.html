@@ -4,77 +4,52 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Convert currencies using updated exchange rates.">
+    <meta name="description" content="Search, save favourites and convert international currencies with CurrencyX.">
     <title>CurrencyX | Currency Converter</title>
-
     <link rel="stylesheet" href="style.css">
-
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
-
 <body>
 
 <header class="navbar">
-
     <a href="index.html" class="logo">
         <span class="logo-icon">$</span>
         <span>Currency<span class="logo-highlight">X</span></span>
     </a>
 
-    <nav>
+    <button class="menu-toggle" id="menu-toggle" aria-label="Toggle navigation">☰</button>
+
+    <nav id="nav-links">
         <a href="index.html">Home</a>
         <a href="index.html#features">Features</a>
         <a href="index.html#about">About</a>
-        <button id="theme-toggle">🌙 Dark Mode</button>
+        <button id="theme-toggle" class="theme-toggle">🌙 Dark Mode</button>
     </nav>
 
     <a href="index.html" class="nav-button">← Back Home</a>
-
 </header>
 
-
 <main class="converter-page">
-
     <section id="currency-container">
-
         <div id="currency-box">
-
             <span class="tag">SMART CURRENCY EXCHANGE</span>
-
             <h1>Currency Converter</h1>
-
             <p class="converter-description">
-                Convert your money between international currencies.
+                Search currencies, save favourites and convert your money.
             </p>
 
-
             <div class="input-section">
-
                 <label for="amt">Enter Amount</label>
-
-                <input
-                    type="number"
-                    id="amt"
-                    placeholder="Enter amount"
-                    min="0"
-                    step="any"
-                >
-
+                <input type="number" id="amt" placeholder="Enter amount" min="0" step="any">
             </div>
 
-
             <div class="currency-selection">
-
                 <div class="currency-field">
-
                     <label for="from">From Currency</label>
-
                     <div class="select-wrapper">
-
                         <img id="leftimage" src="india.webp" alt="Indian flag">
-
                         <select id="from">
                             <option value="INR" selected>INR - Indian Rupee</option>
                             <option value="USD">USD - US Dollar</option>
@@ -87,29 +62,16 @@
                             <option value="CNY">CNY - Chinese Yuan</option>
                             <option value="AED">AED - UAE Dirham</option>
                         </select>
-
                     </div>
-
                 </div>
 
-
-                <button
-                    type="button"
-                    id="swap"
-                    class="swap-button"
-                    aria-label="Swap currencies"
-                    title="Swap currencies"
-                >⇅</button>
-
+                <button type="button" id="swap" class="swap-button"
+                    aria-label="Swap currencies" title="Swap currencies">⇅</button>
 
                 <div class="currency-field">
-
                     <label for="to">To Currency</label>
-
                     <div class="select-wrapper">
-
                         <img id="rightimage" src="us.webp" alt="US flag">
-
                         <select id="to">
                             <option value="INR">INR - Indian Rupee</option>
                             <option value="USD" selected>USD - US Dollar</option>
@@ -122,69 +84,61 @@
                             <option value="CNY">CNY - Chinese Yuan</option>
                             <option value="AED">AED - UAE Dirham</option>
                         </select>
-
                     </div>
-
                 </div>
-
             </div>
 
+            <button type="button" id="btn">Convert Currency →</button>
 
-            <button type="button" id="btn">
-                Convert Currency →
-            </button>
-
-
-            <div class="result-box">
-
+            <div class="result-box" aria-live="polite">
                 <p>Conversion Result</p>
-
                 <h2 id="result">Your result will appear here</h2>
-
-                <p id="rate-status" class="rate-status">
-                    Exchange rate will appear here.
-                </p>
-
+                <p id="rate-status" class="rate-status">Exchange rate will appear here.</p>
             </div>
 
+            <section class="search-section">
+                <div class="section-inline-heading">
+                    <h3>Find a Currency</h3>
+                    <span class="small-note">Search by code or name</span>
+                </div>
+                <input type="search" id="currency-search"
+                    placeholder="Search INR, Dollar, Euro..." autocomplete="off">
+                <div id="currency-results" class="currency-results">
+                    <p class="small-note">Search to see matching currencies.</p>
+                </div>
+            </section>
 
-            <div class="history-section">
+            <section class="favorites-section">
+                <div class="section-inline-heading">
+                    <h3>★ Favourite Currencies</h3>
+                    <span class="small-note">Click a currency to use it</span>
+                </div>
+                <div id="favorites-list" class="favorites-list">
+                    <p class="small-note">No favourites saved yet.</p>
+                </div>
+            </section>
 
+            <section class="history-section">
                 <div class="history-heading">
                     <h3>Conversion History</h3>
-
-                    <button type="button" id="clear-history">
-                        Clear History
-                    </button>
+                    <button type="button" id="clear-history">Clear History</button>
                 </div>
-
                 <div id="history">No conversion history yet.</div>
-
-            </div>
-
+            </section>
 
             <a href="index.html" class="back-link">← Back to Home</a>
-
         </div>
-
     </section>
-
 </main>
 
-
 <footer class="footer">
-
     <div class="logo">
         <span class="logo-icon">$</span>
         <span>Currency<span class="logo-highlight">X</span></span>
     </div>
-
     <p>© 2026 CurrencyX. All rights reserved.</p>
-
 </footer>
 
-
 <script src="script.js"></script>
-
 </body>
 </html>
