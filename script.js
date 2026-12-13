@@ -1,263 +1,195 @@
 
-// ======================================
-// CURRENCYX - INTERACTIVE WEBSITE
-// ======================================
+/* =========================================
+   CURRENCYX - CURRENCY CONVERTER
+========================================= */
 
 const API_URL = "https://api.frankfurter.dev/v2/rate";
 
-const currencies = [
-    { code: "INR", name: "Indian Rupee", flag: "india.webp" },
-    { code: "USD", name: "US Dollar", flag: "us.webp" },
-    { code: "EUR", name: "Euro", flag: "eur.webp" },
-    { code: "GBP", name: "British Pound", flag: "uk.webp" },
-    { code: "JPY", name: "Japanese Yen", flag: "japan.webp" },
-    { code: "AUD", name: "Australian Dollar", flag: "Australia.webp" },
-    { code: "CAD", name: "Canadian Dollar", flag: "Canada.webp" },
-    { code: "CHF", name: "Swiss Franc", flag: "switz.webp" },
-    { code: "CNY", name: "Chinese Yuan", flag: "China.webp" },
-    { code: "AED", name: "UAE Dirham", flag: "UAE.webp" }
-];
-
-const flags = Object.fromEntries(
-    currencies.map(currency => [currency.code, currency.flag])
-);
-
-// ======================================
-// SAFE LOCAL STORAGE HELPERS
-// ======================================
-
-function readStorage(key, fallback) {
-    try {
-        const value = JSON.parse(localStorage.getItem(key));
-        return value ?? fallback;
-    } catch {
-        return fallback;
-    }
-}
-
-function writeStorage(key, value) {
-    try {
-        localStorage.setItem(key, JSON.stringify(value));
-    } catch (error) {
-        console.error("Unable to save data:", error);
-    }
-}
-
-// ======================================
-// THEME - LIGHT / DARK
-// ======================================
-
-const themeToggle = document.getElementById("theme-toggle");
-const featureTheme = document.getElementById("feature-theme");
-
-function applyTheme(theme) {
-    const isDark = theme === "dark";
-
-    document.body.classList.toggle("dark-mode", isDark);
-
-    if (themeToggle) {
-        themeToggle.textContent = isDark
-            ? "☀️ Light Mode"
-            : "🌙 Dark Mode";
-    }
-
-    writeStorage("currencyTheme", theme);
-}
-
-function toggleTheme() {
-    const isDark = document.body.classList.contains("dark-mode");
-    applyTheme(isDark ? "light" : "dark");
-}
-
-const savedTheme = readStorage("currencyTheme", "light");
-applyTheme(savedTheme === "dark" ? "dark" : "light");
-
-themeToggle?.addEventListener("click", toggleTheme);
-featureTheme?.addEventListener("click", toggleTheme);
-
-// ======================================
-// MOBILE NAVIGATION
-// ======================================
-
-const menuToggle = document.getElementById("menu-toggle");
-const navLinks = document.getElementById("nav-links");
-
-menuToggle?.addEventListener("click", () => {
-    const isOpen = navLinks.classList.toggle("open");
-    menuToggle.setAttribute("aria-expanded", String(isOpen));
-    menuToggle.textContent = isOpen ? "✕" : "☰";
-});
-
-navLinks?.querySelectorAll("a").forEach(link => {
-    link.addEventListener("click", () => {
-        navLinks.classList.remove("open");
-        menuToggle?.setAttribute("aria-expanded", "false");
-
-        if (menuToggle) {
-            menuToggle.textContent = "☰";
-        }
-    });
-});
-
-// ======================================
-// CONVERTER ELEMENTS
-// ======================================
+const flags = {
+    INR: "india.webp",
+    USD: "us.webp",
+    EUR: "eur.webp",
+    GBP: "uk.webp",
+    JPY: "japan.webp",
+    AUD: "Australia.webp",
+    CAD: "Canada.webp",
+    CHF: "switz.webp",
+    CNY: "China.webp",
+    AED: "UAE.webp"
+};
 
 const amountInput = document.getElementById("amt");
 const fromSelect = document.getElementById("from");
 const toSelect = document.getElementById("to");
 
-const resultElement = document.getElementById("result");
-const convertButton = document.getElementById("btn");
-const swapButton = document.getElementById("swap");
-
 const leftImage = document.getElementById("leftimage");
 const rightImage = document.getElementById("rightimage");
 
-const historyElement = document.getElementById("history");
-const clearButton = document.getElementById("clear-history");
+const convertButton = document.getElementById("btn");
+const swapButton = document.getElementById("swap");
+
+const resultBox = document.getElementById("result");
 const rateStatus = document.getElementById("rate-status");
 
-const searchInput = document.getElementById("currency-search");
-const searchResults = document.getElementById("currency-results");
-const favoritesList = document.getElementById("favorites-list");
+const historyContainer = document.getElementById("history");
+const clearHistoryButton = document.getElementById("clear-history");
 
-// ======================================
-// UPDATE FLAGS
-// ======================================
+const HISTORY_KEY = "currencyHistory";
 
-function updateFlags() {
-    if (!fromSelect || !toSelect) return;
+/* SAFE LOCAL STORAGE */
 
-    if (leftImage) {
-        leftImage.src = flags[fromSelect.value] || "";
-        leftImage.alt = fromSelect.value + " flag";
-    }
-
-    if (rightImage) {
-        rightImage.src = flags[toSelect.value] || "";
-        rightImage.alt = toSelect.value + " flag";
+function getHistory() {
+    try {
+        const history = JSON.parse(localStorage.getItem(HISTORY_KEY) || "[]");
+        return Array.isArray(history) ? history : [];
+    } catch (error) {
+        return [];
     }
 }
 
-// ======================================
-// CURRENCY CONVERSION
-// ======================================
+function saveHistory(history) {
+    try {
+        localStorage.setItem(HISTORY_KEY, JSON.stringify(history));
+    } catch (error) {
+        console.error("Unable to save history:", error);
+    }
+}
+
+/* UPDATE FLAGS */
+
+function updateFlags() {
+    const fromCurrency = fromSelect.value;
+    const toCurrency = toSelect.value;
+
+    leftImage.src = flags[fromCurrency] || "";
+    rightImage.src = flags[toCurrency] || "";
+
+    leftImage.alt = fromCurrency + " flag";
+    rightImage.alt = toCurrency + " flag";
+}
+
+fromSelect.addEventListener("change", updateFlags);
+toSelect.addEventListener("change", updateFlags);
+
+/* SWAP CURRENCIES */
+
+swapButton.addEventListener("click", function () {
+    const oldFrom = fromSelect.value;
+
+    fromSelect.value = toSelect.value;
+    toSelect.value = oldFrom;
+
+    updateFlags();
+
+    resultBox.innerHTML = `
+        <span class="small-label">CURRENCIES SWAPPED</span>
+        <h2>${fromSelect.value} ⇄ ${toSelect.value}</h2>
+        <p>Enter an amount and convert again.</p>
+    `;
+
+    rateStatus.textContent = "Currency selection updated.";
+});
+
+/* DISPLAY RESULT */
+
+function showMessage(title, message) {
+    resultBox.innerHTML = `
+        <span class="small-label">CURRENCYX RESULT</span>
+        <h2>${title}</h2>
+        <p>${message}</p>
+    `;
+}
+
+/* CONVERT CURRENCY */
 
 async function convertCurrency() {
-    if (!amountInput || !fromSelect || !toSelect) return;
+    const amount = Number(amountInput.value);
 
-    const amountText = amountInput.value.trim();
-    const amount = Number(amountText);
+    const fromCurrency = fromSelect.value;
+    const toCurrency = toSelect.value;
 
-    const from = fromSelect.value;
-    const to = toSelect.value;
-
-    if (
-        amountText === "" ||
-        !Number.isFinite(amount) ||
-        amount <= 0
-    ) {
-        resultElement.textContent =
-            "Please enter a valid amount greater than zero.";
-
-        rateStatus.textContent = "Enter an amount to continue.";
-        amountInput.focus();
+    if (!amountInput.value.trim() || !Number.isFinite(amount) || amount <= 0) {
+        showMessage("Invalid amount", "Please enter an amount greater than zero.");
+        rateStatus.textContent = "Check your amount and try again.";
         return;
     }
 
-    if (from === to) {
-        const formattedAmount = amount.toLocaleString("en-IN", {
-            maximumFractionDigits: 4
-        });
+    if (fromCurrency === toCurrency) {
+        const formattedAmount = new Intl.NumberFormat("en-IN", {
+            maximumFractionDigits: 2
+        }).format(amount);
 
-        resultElement.textContent =
-            `${formattedAmount} ${from} = ${formattedAmount} ${to}`;
+        showMessage(
+            `${formattedAmount} ${toCurrency}`,
+            "Both selected currencies are the same."
+        );
 
-        rateStatus.textContent = "Exchange rate: 1";
-
-        saveHistory(amount, from, amount, to);
+        rateStatus.textContent = "Exchange rate: 1 (same currency).";
+        addToHistory(amount, fromCurrency, amount, toCurrency);
         return;
     }
 
     convertButton.disabled = true;
-    convertButton.textContent = "Fetching rate...";
-    resultElement.textContent = "Loading...";
-    rateStatus.textContent = "Connecting to exchange rate service...";
+    convertButton.textContent = "Converting...";
+
+    showMessage("Please wait...", "Getting the latest available reference rate.");
+    rateStatus.textContent = "Connecting to exchange-rate service...";
 
     try {
-        const url = `${API_URL}/${from}/${to}`;
-        const response = await fetch(url);
+        const response = await fetch(
+            `${API_URL}/${fromCurrency}/${toCurrency}`
+        );
 
         if (!response.ok) {
-            throw new Error("Exchange rate unavailable.");
+            throw new Error("Exchange rate is currently unavailable.");
         }
 
         const data = await response.json();
-        const exchangeRate = Number(data.rate);
 
-        if (!Number.isFinite(exchangeRate) || exchangeRate <= 0) {
-            throw new Error("Invalid exchange rate.");
+        if (!Number.isFinite(data.rate)) {
+            throw new Error("Invalid exchange rate received.");
         }
 
-        const convertedAmount = amount * exchangeRate;
+        const convertedAmount = amount * data.rate;
 
-        resultElement.textContent =
-            `${amount.toLocaleString("en-IN")} ${from} = ` +
-            `${convertedAmount.toLocaleString("en-IN", {
-                minimumFractionDigits: 2,
-                maximumFractionDigits: 4
-            })} ${to}`;
+        const formattedInput = new Intl.NumberFormat("en-IN", {
+            maximumFractionDigits: 2
+        }).format(amount);
+
+        const formattedOutput = new Intl.NumberFormat("en-IN", {
+            maximumFractionDigits: 2
+        }).format(convertedAmount);
+
+        const formattedRate = new Intl.NumberFormat("en-IN", {
+            maximumFractionDigits: 6
+        }).format(data.rate);
+
+        resultBox.innerHTML = `
+            <span class="small-label">YOUR CONVERSION RESULT</span>
+            <h2>${formattedOutput} ${toCurrency}</h2>
+            <p>${formattedInput} ${fromCurrency} = ${formattedOutput} ${toCurrency}</p>
+        `;
 
         rateStatus.textContent =
-            `1 ${from} = ${exchangeRate.toFixed(6)} ${to} | Rate date: ${data.date}`;
+            `1 ${fromCurrency} = ${formattedRate} ${toCurrency}` +
+            (data.date ? ` | Rate date: ${data.date}` : "");
 
-        saveHistory(amount, from, convertedAmount, to);
+        addToHistory(amount, fromCurrency, convertedAmount, toCurrency);
 
     } catch (error) {
-        console.error("Conversion error:", error);
-
-        resultElement.textContent =
-            "Unable to fetch exchange rates. Please try again.";
-
-        rateStatus.textContent =
-            "Check your internet connection or try another currency pair.";
-
+        showMessage("Conversion failed", error.message);
+        rateStatus.textContent = "Please check your connection and try again.";
     } finally {
         convertButton.disabled = false;
-        convertButton.textContent = "Convert Currency →";
+        convertButton.innerHTML = 'Convert Currency <span>↗</span>';
     }
 }
 
-// ======================================
-// SWAP CURRENCIES
-// ======================================
+convertButton.addEventListener("click", convertCurrency);
 
-function swapCurrencies() {
-    if (!fromSelect || !toSelect) return;
+/* CONVERSION HISTORY */
 
-    const previousFrom = fromSelect.value;
-
-    fromSelect.value = toSelect.value;
-    toSelect.value = previousFrom;
-
-    updateFlags();
-
-    if (amountInput.value.trim() !== "") {
-        convertCurrency();
-    }
-}
-
-// ======================================
-// CONVERSION HISTORY
-// ======================================
-
-function getHistory() {
-    const history = readStorage("currencyHistory", []);
-    return Array.isArray(history) ? history : [];
-}
-
-function saveHistory(amount, from, converted, to) {
+function addToHistory(amount, from, converted, to) {
     const history = getHistory();
 
     history.unshift({
@@ -268,221 +200,48 @@ function saveHistory(amount, from, converted, to) {
         date: new Date().toLocaleString()
     });
 
-    writeStorage("currencyHistory", history.slice(0, 10));
+    saveHistory(history.slice(0, 10));
     displayHistory();
 }
 
 function displayHistory() {
-    if (!historyElement) return;
-
     const history = getHistory();
-    historyElement.replaceChildren();
 
     if (history.length === 0) {
-        historyElement.textContent = "No conversion history yet.";
+        historyContainer.innerHTML = `
+            <p class="empty-history">
+                Your recent conversions will appear here.
+            </p>
+        `;
         return;
     }
+
+    historyContainer.innerHTML = "";
 
     history.forEach(item => {
-        const div = document.createElement("div");
-        div.className = "history-item";
+        const historyItem = document.createElement("div");
+        historyItem.className = "history-item";
 
-        const conversionText = document.createElement("span");
+        const conversionText = document.createElement("strong");
         conversionText.textContent =
-            `${Number(item.amount).toLocaleString("en-IN")} ${item.from} → ` +
-            `${Number(item.converted).toLocaleString("en-IN", {
-                maximumFractionDigits: 4
-            })} ${item.to}`;
+            `${item.amount} ${item.from} → ${Number(item.converted).toFixed(2)} ${item.to}`;
 
-        const dateText = document.createElement("small");
-        dateText.textContent = ` | ${item.date}`;
+        const dateText = document.createElement("span");
+        dateText.textContent = item.date;
 
-        div.append(conversionText, dateText);
-        historyElement.appendChild(div);
+        historyItem.append(conversionText, dateText);
+        historyContainer.appendChild(historyItem);
     });
 }
 
-function clearHistory() {
-    localStorage.removeItem("currencyHistory");
+/* CLEAR HISTORY */
+
+clearHistoryButton.addEventListener("click", function () {
+    saveHistory([]);
     displayHistory();
-
-    if (resultElement) {
-        resultElement.textContent = "Conversion history cleared.";
-    }
-
-    if (rateStatus) {
-        rateStatus.textContent = "";
-    }
-}
-
-// ======================================
-// FAVOURITE CURRENCIES
-// ======================================
-
-function getFavorites() {
-    const favorites = readStorage("currencyFavorites", []);
-    return Array.isArray(favorites) ? favorites : [];
-}
-
-function toggleFavorite(code) {
-    let favorites = getFavorites();
-
-    if (favorites.includes(code)) {
-        favorites = favorites.filter(item => item !== code);
-    } else {
-        favorites.push(code);
-    }
-
-    writeStorage("currencyFavorites", favorites);
-    displaySearchResults(searchInput?.value || "");
-    displayFavorites();
-}
-
-function displayFavorites() {
-    if (!favoritesList) return;
-
-    favoritesList.replaceChildren();
-
-    const favorites = getFavorites();
-
-    if (favorites.length === 0) {
-        favoritesList.textContent = "No favourites saved yet.";
-        return;
-    }
-
-    favorites.forEach(code => {
-        const currency = currencies.find(item => item.code === code);
-        if (!currency) return;
-
-        const chip = document.createElement("div");
-        chip.className = "favorite-chip";
-
-        const selectButton = document.createElement("button");
-        selectButton.type = "button";
-        selectButton.className = "favorite-chip";
-        selectButton.textContent = `${currency.code} - ${currency.name}`;
-
-        selectButton.addEventListener("click", () => {
-            if (!toSelect) return;
-
-            toSelect.value = currency.code;
-            updateFlags();
-
-            if (amountInput?.value.trim()) {
-                convertCurrency();
-            }
-        });
-
-        const removeButton = document.createElement("button");
-        removeButton.type = "button";
-        removeButton.className = "remove-favorite";
-        removeButton.textContent = "×";
-        removeButton.setAttribute("aria-label", `Remove ${code} from favourites`);
-
-        removeButton.addEventListener("click", () => {
-            toggleFavorite(code);
-        });
-
-        chip.append(selectButton, removeButton);
-        favoritesList.appendChild(chip);
-    });
-}
-
-// ======================================
-// CURRENCY SEARCH
-// ======================================
-
-function displaySearchResults(query = "") {
-    if (!searchResults) return;
-
-    searchResults.replaceChildren();
-
-    const normalizedQuery = query.trim().toLowerCase();
-
-    const matches = currencies.filter(currency =>
-        currency.code.toLowerCase().includes(normalizedQuery) ||
-        currency.name.toLowerCase().includes(normalizedQuery)
-    );
-
-    if (matches.length === 0) {
-        const emptyMessage = document.createElement("p");
-        emptyMessage.className = "small-note";
-        emptyMessage.textContent = "No matching currency found.";
-        searchResults.appendChild(emptyMessage);
-        return;
-    }
-
-    matches.forEach(currency => {
-        const wrapper = document.createElement("div");
-        wrapper.className = "search-result-item";
-
-        const selectButton = document.createElement("button");
-        selectButton.type = "button";
-        selectButton.className = "currency-result";
-
-        const strong = document.createElement("strong");
-        strong.textContent = currency.code;
-
-        selectButton.append(
-            strong,
-            document.createTextNode(` - ${currency.name}`)
-        );
-
-        selectButton.addEventListener("click", () => {
-            if (!toSelect) return;
-
-            toSelect.value = currency.code;
-            updateFlags();
-
-            if (amountInput?.value.trim()) {
-                convertCurrency();
-            }
-        });
-
-        const favoriteButton = document.createElement("button");
-        favoriteButton.type = "button";
-        favoriteButton.className = "favorite-chip";
-        favoriteButton.textContent = getFavorites().includes(currency.code)
-            ? "★ Saved"
-            : "☆ Favourite";
-
-        favoriteButton.addEventListener("click", () => {
-            toggleFavorite(currency.code);
-        });
-
-        wrapper.append(selectButton, favoriteButton);
-        searchResults.appendChild(wrapper);
-    });
-}
-
-// ======================================
-// EVENT LISTENERS
-// ======================================
-
-convertButton?.addEventListener("click", convertCurrency);
-swapButton?.addEventListener("click", swapCurrencies);
-
-fromSelect?.addEventListener("change", updateFlags);
-toSelect?.addEventListener("change", updateFlags);
-
-clearButton?.addEventListener("click", clearHistory);
-
-searchInput?.addEventListener("input", () => {
-    displaySearchResults(searchInput.value);
 });
 
-// Press Enter to convert
-amountInput?.addEventListener("keydown", event => {
-    if (event.key === "Enter") {
-        convertCurrency();
-    }
-});
-
-// ======================================
-// INITIALIZE
-// ======================================
+/* INITIALIZE */
 
 updateFlags();
 displayHistory();
-displayFavorites();
-displaySearchResults("");
