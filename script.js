@@ -324,3 +324,23 @@ clearButton.addEventListener("click", clearHistory);
 updateFlags();
 
 displayHistory();
+// DARK MODE TOGGLE
+
+const themeToggle = document.getElementById("theme-toggle");
+
+if (themeToggle) {
+    themeToggle.addEventListener("click", () => {
+        document.body.classList.toggle("dark-mode");
+
+        const isDark = document.body.classList.contains("dark-mode");
+
+        themeToggle.textContent = isDark ? "☀️ Light Mode" : "🌙 Dark Mode";
+
+        localStorage.setItem("currencyTheme", isDark ? "dark" : "light");
+    });
+
+    if (localStorage.getItem("currencyTheme") === "dark") {
+        document.body.classList.add("dark-mode");
+        themeToggle.textContent = "☀️ Light Mode";
+    }
+}

@@ -816,3 +816,28 @@ button {
     }
 
 }
+/* DARK MODE */
+
+body.dark-mode {
+    background: #0f172a;
+    color: #f8fafc;
+}
+
+.dark-mode header,
+.dark-mode .converter-container,
+.dark-mode .feature-card,
+.dark-mode .about-section {
+    background: #1e293b;
+    color: #f8fafc;
+}
+
+.dark-mode input,
+.dark-mode select {
+    background: #334155;
+    color: white;
+    border: 1px solid #475569;
+}
+
+.dark-mode p {
+    color: #cbd5e1;
+}
