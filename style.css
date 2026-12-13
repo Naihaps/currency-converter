@@ -1430,3 +1430,28 @@ button, a {
     font-size: 13px;
     grid-column: 1 / -1;
 }
+/* CURRENCYX BACKGROUND IMAGE */
+
+html,
+body {
+    min-height: 100%;
+    background-color: #080b18 !important;
+
+    background-image:
+        linear-gradient(
+            rgba(5, 8, 25, 0.55),
+            rgba(5, 8, 25, 0.75)
+        ),
+        url("./background.jpg.png") !important;
+
+    background-size: cover !important;
+    background-position: center center !important;
+    background-repeat: no-repeat !important;
+    background-attachment: fixed !important;
+}
+
+/* Keep website content above background */
+
+body > * {
+    position: relative;
+}
