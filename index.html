@@ -1,228 +1,75 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="CurrencyX - A smarter way to explore global currencies.">
-    <title>CurrencyX | Beyond Borders</title>
-
-    <link rel="stylesheet" href="style.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CurrencyX - A smarter way to explore and convert global currencies.">
+  <meta name="theme-color" content="#080b1b">
+  <title>CurrencyX | Beyond Borders</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body class="home-page">
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="navbar">
+    <a href="index.html" class="brand"><span class="brand-icon">C</span><span>Currency<span class="brand-accent">X</span></span></a>
+    <nav class="nav-links"><a class="active" href="#home">Home</a><a href="#features">Features</a><a href="#about">About</a></nav>
+    <a class="nav-cta" href="converter.html">Launch Converter <span>↗</span></a>
+  </header>
 
-    <div class="ambient ambient-one"></div>
-    <div class="ambient ambient-two"></div>
+  <main>
+    <section class="hero section" id="home">
+      <div class="hero-content">
+        <div class="eyebrow"><span class="live-dot"></span> YOUR WORLD. YOUR CURRENCY.</div>
+        <h1>Money moves.<br><span class="gradient-text">So should you.</span></h1>
+        <p class="hero-description">Cross borders without confusion. Convert currencies effortlessly with a smarter, cleaner and faster experience.</p>
+        <div class="hero-actions">
+          <a class="primary-button" href="converter.html">Start converting <span>↗</span></a>
+          <a class="secondary-button" href="#features">Explore features <span>↓</span></a>
+        </div>
+        <div class="hero-proof"><div class="avatar-stack"><span>₹</span><span>$</span><span>€</span><span>£</span></div><p><strong>Global currencies</strong><br>One simple experience</p></div>
+      </div>
+      <div class="hero-visual" aria-label="Currency symbols and conversion preview">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="globe">🌐</div>
+        <div class="floating-card card-top"><div class="currency-symbol">🇺🇸</div><div><span class="small-label">US DOLLAR</span><h3>USD <span>↗</span></h3></div></div>
+        <div class="floating-card card-main">
+          <div class="card-heading"><span>QUICK PREVIEW</span><span class="card-status">✦ DEMO</span></div>
+          <div class="currency-line"><div><span class="small-label">YOU SEND</span><h2>₹ 10,000</h2></div><span class="currency-flag">🇮🇳</span></div>
+          <div class="conversion-arrow">↓</div>
+          <div class="currency-line"><div><span class="small-label">YOU RECEIVE</span><h2 class="gradient-text">$ ———</h2></div><span class="currency-flag">🇺🇸</span></div>
+          <div class="card-bottom"><span>Simple. Smart. Global.</span><span>CurrencyX ✦</span></div>
+        </div>
+        <div class="floating-card card-bottom"><span class="bottom-icon">✦</span><div><span class="small-label">MADE FOR THE WORLD</span><h3>Beyond borders.</h3></div></div>
+      </div>
+    </section>
 
-    <header class="navbar">
-        <a href="index.html" class="brand">
-            <span class="brand-icon">C</span>
-            <span>Currency<span class="brand-accent">X</span></span>
-        </a>
+    <section class="stats-strip">
+      <div><h2>Global</h2><p>Currency coverage</p></div><span class="stats-divider"></span>
+      <div><h2>Simple</h2><p>Easy conversion</p></div><span class="stats-divider"></span>
+      <div><h2>Smart</h2><p>Reference-rate lookup</p></div><span class="stats-divider"></span>
+      <div><h2>Fast</h2><p>Instant calculations</p></div>
+    </section>
 
-        <nav class="nav-links">
-            <a href="#home" class="active">Home</a>
-            <a href="#features">Features</a>
-            <a href="#about">About</a>
-        </nav>
+    <section class="section features" id="features">
+      <div class="section-heading"><span class="eyebrow">WHY CURRENCYX?</span><h2>Global money.<br><span class="gradient-text">Made beautifully simple.</span></h2><p>Everything you need for a smoother currency conversion experience.</p></div>
+      <div class="feature-grid">
+        <article class="feature-card"><div class="feature-icon purple-icon">⇄</div><span class="feature-number">01 / CONVERT</span><h3>Effortless exchange</h3><p>Convert between supported currencies with a clean interface and just a few clicks.</p><a class="feature-link" href="converter.html">Explore converter ↗</a></article>
+        <article class="feature-card"><div class="feature-icon blue-icon">◎</div><span class="feature-number">02 / EXPLORE</span><h3>World of currencies</h3><p>Find popular currencies by their code or name and choose your favourites.</p><a class="feature-link" href="converter.html">Explore currencies ↗</a></article>
+        <article class="feature-card"><div class="feature-icon pink-icon">↗</div><span class="feature-number">03 / TRACK</span><h3>Rate awareness</h3><p>View the available reference rate and its published date with each conversion.</p><a class="feature-link" href="converter.html">View exchange rates ↗</a></article>
+      </div>
+    </section>
 
-        <a href="converter.html" class="nav-cta">
-            Launch Converter <span>↗</span>
-        </a>
-    </header>
+    <section class="section about-section" id="about">
+      <div class="about-visual"><div class="about-orb">✦</div><div class="about-mini-card"><span>THE WORLD IS CONNECTED</span><h3>One currency<br>at a time.</h3></div></div>
+      <div class="about-content"><span class="eyebrow">A LITTLE ABOUT US</span><h2>Designed for a <span class="gradient-text">borderless world.</span></h2><p>CurrencyX makes currency conversion easier to understand and simpler to use. Whether you're planning a trip, exploring global markets or just curious about exchange rates, your conversion journey starts here.</p><a class="primary-button" href="converter.html">Try CurrencyX <span>↗</span></a></div>
+    </section>
 
-    <main>
-        <section class="hero" id="home">
+    <section class="final-cta"><span class="eyebrow">READY TO EXPLORE?</span><h2>Your next conversion<br>starts <span class="gradient-text">right here.</span></h2><a class="primary-button" href="converter.html">Launch CurrencyX ↗</a></section>
+  </main>
 
-            <div class="hero-content">
-                <div class="eyebrow">
-                    <span class="live-dot"></span>
-                    YOUR WORLD. YOUR CURRENCY.
-                </div>
-
-                <h1>
-                    Money moves.<br>
-                    <span class="gradient-text">So should you.</span>
-                </h1>
-
-                <p class="hero-description">
-                    Cross borders without confusion. Convert currencies
-                    effortlessly with a smarter, cleaner and faster experience.
-                </p>
-
-                <div class="hero-actions">
-                    <a href="converter.html" class="primary-button">
-                        Start converting <span>↗</span>
-                    </a>
-                    <a href="#features" class="secondary-button">
-                        Explore features <span>↓</span>
-                    </a>
-                </div>
-
-                <div class="hero-proof">
-                    <div class="avatar-stack">
-                        <span>₹</span>
-                        <span>$</span>
-                        <span>€</span>
-                        <span>£</span>
-                    </div>
-                    <p><strong>Global currencies</strong><br>One simple experience</p>
-                </div>
-            </div>
-
-            <div class="hero-visual">
-                <div class="orbit orbit-one"></div>
-                <div class="orbit orbit-two"></div>
-                <div class="globe">🌐</div>
-
-                <div class="floating-card card-top">
-                    <div class="currency-symbol">🇺🇸</div>
-                    <div>
-                        <span class="small-label">US DOLLAR</span>
-                        <h3>USD <span>↗</span></h3>
-                    </div>
-                </div>
-
-                <div class="floating-card card-main">
-                    <div class="card-heading">
-                        <span>QUICK CONVERSION</span>
-                        <span class="card-status">● LIVE</span>
-                    </div>
-
-                    <div class="currency-line">
-                        <div>
-                            <span class="small-label">YOU SEND</span>
-                            <h2>₹ 10,000</h2>
-                        </div>
-                        <span class="currency-flag">🇮🇳</span>
-                    </div>
-
-                    <div class="conversion-arrow">↓</div>
-
-                    <div class="currency-line">
-                        <div>
-                            <span class="small-label">YOU RECEIVE</span>
-                            <h2 class="gradient-text">$  ———</h2>
-                        </div>
-                        <span class="currency-flag">🇺🇸</span>
-                    </div>
-
-                    <div class="card-bottom">
-                        <span>Simple. Smart. Global.</span>
-                        <span>CurrencyX ✦</span>
-                    </div>
-                </div>
-
-                <div class="floating-card card-bottom">
-                    <span class="bottom-icon">✦</span>
-                    <div>
-                        <span class="small-label">MADE FOR THE WORLD</span>
-                        <h3>Beyond borders.</h3>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section class="stats-strip">
-            <div>
-                <h2>Global</h2>
-                <p>Currency coverage</p>
-            </div>
-            <span class="stats-divider"></span>
-            <div>
-                <h2>Simple</h2>
-                <p>Easy conversion</p>
-            </div>
-            <span class="stats-divider"></span>
-            <div>
-                <h2>Smart</h2>
-                <p>Exchange rate lookup</p>
-            </div>
-            <span class="stats-divider"></span>
-            <div>
-                <h2>Fast</h2>
-                <p>Instant calculations</p>
-            </div>
-        </section>
-
-        <section class="features section" id="features">
-            <div class="section-heading">
-                <span class="eyebrow">WHY CURRENCYX?</span>
-                <h2>Global money.<br><span class="gradient-text">Made beautifully simple.</span></h2>
-                <p>Everything you need for a smoother currency conversion experience.</p>
-            </div>
-
-            <div class="feature-grid">
-                <article class="feature-card">
-                    <div class="feature-icon purple-icon">⇄</div>
-                    <span class="feature-number">01 / CONVERT</span>
-                    <h3>Effortless exchange</h3>
-                    <p>Convert between currencies with a clean interface and just a few clicks.</p>
-                    <span class="feature-link">Explore converter ↗</span>
-                </article>
-
-                <article class="feature-card">
-                    <div class="feature-icon blue-icon">◎</div>
-                    <span class="feature-number">02 / EXPLORE</span>
-                    <h3>World of currencies</h3>
-                    <p>Explore popular currencies from different countries around the world.</p>
-                    <span class="feature-link">Explore currencies ↗</span>
-                </article>
-
-                <article class="feature-card">
-                    <div class="feature-icon pink-icon">↗</div>
-                    <span class="feature-number">03 / TRACK</span>
-                    <h3>Rate awareness</h3>
-                    <p>View the available exchange rate and its date when you convert.</p>
-                    <span class="feature-link">View exchange rates ↗</span>
-                </article>
-            </div>
-        </section>
-
-        <section class="about-section section" id="about">
-            <div class="about-visual">
-                <div class="about-orb">✦</div>
-                <div class="about-mini-card">
-                    <span>THE WORLD IS CONNECTED</span>
-                    <h3>One currency<br>at a time.</h3>
-                </div>
-            </div>
-
-            <div class="about-content">
-                <span class="eyebrow">A LITTLE ABOUT US</span>
-                <h2>Designed for a <span class="gradient-text">borderless world.</span></h2>
-                <p>
-                    CurrencyX makes currency conversion easier to understand
-                    and simpler to use. Whether you're planning a trip,
-                    exploring global markets or just curious about exchange
-                    rates, your conversion journey starts here.
-                </p>
-                <a href="converter.html" class="primary-button">
-                    Try CurrencyX <span>↗</span>
-                </a>
-            </div>
-        </section>
-
-        <section class="final-cta">
-            <span class="eyebrow">READY TO EXPLORE?</span>
-            <h2>Your next conversion<br>starts <span class="gradient-text">right here.</span></h2>
-            <a href="converter.html" class="primary-button">
-                Launch CurrencyX ↗
-            </a>
-        </section>
-    </main>
-
-    <footer class="footer">
-        <a href="index.html" class="brand">
-            <span class="brand-icon">C</span>
-            <span>Currency<span class="brand-accent">X</span></span>
-        </a>
-        <p>Making the world feel a little smaller. © 2026 CurrencyX.</p>
-        <a href="#home">Back to top ↑</a>
-    </footer>
-
+  <footer class="footer"><a href="index.html" class="brand"><span class="brand-icon">C</span><span>Currency<span class="brand-accent">X</span></span></a><p>Making the world feel a little smaller. © <span id="year"></span> CurrencyX.</p><a href="#home">Back to top ↑</a></footer>
+  <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
 </body>
 </html>
