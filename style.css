@@ -1315,3 +1315,53 @@ button, a {
         flex-direction: column;
     }
 }
+/* FAVOURITE CURRENCY SECTION */
+
+.favorite-section {
+    margin-top: 25px;
+    padding: 22px;
+    background: rgba(155, 112, 255, 0.07);
+    border: 1px solid rgba(155, 112, 255, 0.2);
+    border-radius: 18px;
+}
+
+.favorite-section h3 {
+    color: #ffffff;
+    font-size: 16px;
+    margin-bottom: 16px;
+}
+
+.favorite-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.favorite-btn {
+    padding: 11px 18px;
+    border: 1px solid rgba(155, 112, 255, 0.35);
+    border-radius: 12px;
+    background: #171d35;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.favorite-btn:hover {
+    background: linear-gradient(135deg, #9b70ff, #5d9dff);
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(155, 112, 255, 0.25);
+}
+
+@media (max-width: 600px) {
+    .favorite-buttons {
+        gap: 8px;
+    }
+
+    .favorite-btn {
+        padding: 9px 13px;
+        font-size: 12px;
+    }
+}
