@@ -1365,3 +1365,8 @@ button, a {
         font-size: 12px;
     }
 }
+.favorite-btn.active-favorite {
+    background: linear-gradient(135deg, #9b70ff, #5d9dff);
+    border-color: #9b70ff;
+    box-shadow: 0 0 18px rgba(155, 112, 255, 0.35);
+}
