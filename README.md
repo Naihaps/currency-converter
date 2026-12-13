@@ -1,107 +1,184 @@
-# 🌍 CurrencyX — Beyond Borders
+# 🌍 CurrencyX | Beyond Borders
 
-\<h3 align="center">💱 A Smarter Way to Convert Currencies\</h3>
+<p align="center">
+  <img src="https://img.shields.io/badge/PROJECT-CURRENCYX-7657FF?style=for-the-badge" alt="CurrencyX">
+  <img src="https://img.shields.io/badge/STATUS-LIVE-16A34A?style=for-the-badge" alt="Live Status">
+  <img src="https://img.shields.io/badge/DEPLOYMENT-VERCEL-000000?style=for-the-badge&logo=vercel" alt="Vercel">
+</p>
 
-\<p align="center">
-&#x20; \<b>Convert. Explore. Travel Beyond Borders.\</b>
-\</p>
+<h3 align="center">A Modern Currency Conversion Experience</h3>
 
-\<p align="center">
-&#x20; \<a href="[https://currency-converter-sage-mu.vercel.app/](https://currency-converter-sage-mu.vercel.app/)">
-&#x20;   \<img src="[https://img.shields.io/badge/🚀\_LIVE_DEMO-Visit_CurrencyX-7C3AED?style=for-the-badge](https://img.shields.io/badge/🚀_LIVE_DEMO-Visit_CurrencyX-7C3AED?style=for-the-badge)" alt="Live Demo">
-&#x20; \</a>
-&#x20; \<img src="[https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge\&logo=html5\&logoColor=white)" alt="HTML5">
-&#x20; \<img src="[https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge\&logo=css3\&logoColor=white)" alt="CSS3">
-&#x20; \<img src="[https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge\&logo=javascript\&logoColor=black)" alt="JavaScript">
-\</p>
+<p align="center">
+  Convert currencies. Explore exchange rates. Go beyond borders.
+</p>
+
+<p align="center">
+  <a href="https://currency-converter-sage-mu.vercel.app/">
+    <img src="https://img.shields.io/badge/🚀_EXPLORE_LIVE_DEMO-7657FF?style=for-the-badge" alt="Live Demo">
+  </a>
+  <a href="https://github.com/Naihaps/CurrencyX">
+    <img src="https://img.shields.io/badge/VIEW_SOURCE_CODE-181717?style=for-the-badge&logo=github" alt="Source Code">
+  </a>
+</p>
 
 ---
 
-## ✨ About CurrencyX
+## 📌 Project Overview
 
-**CurrencyX** is a modern, responsive currency converter designed to make currency conversion simple, fast, and convenient.
+**CurrencyX** is a responsive web-based currency converter built to simplify international currency conversion through a clean, intuitive, and interactive interface.
 
-With a stylish fintech-inspired interface, users can explore different currencies, check exchange rates, save favourite currencies, and access their previous conversions.
+The application integrates exchange-rate data through an external API and combines it with useful features such as currency search, favourites, currency swapping, and conversion history.
 
-\<p align="center">
-&#x20; \<a href="[https://currency-converter-sage-mu.vercel.app/](https://currency-converter-sage-mu.vercel.app/)">
-&#x20;   \<img src="[https://img.shields.io/badge/EXPLORE_CURRENCYX-Click_Here-06B6D4?style=for-the-badge](https://img.shields.io/badge/EXPLORE_CURRENCYX-Click_Here-06B6D4?style=for-the-badge)" alt="Explore CurrencyX">
-&#x20; \</a>
-\</p>
+The project focuses on delivering a user-friendly experience while demonstrating practical front-end development and API integration skills.
 
-## 🌐 Live Website
+## 🌐 Live Application
 
-| Platform             | Link                                                             |
-| -------------------- | ---------------------------------------------------------------- |
-| 🚀 Live Demo         | [Open CurrencyX](https://currency-converter-sage-mu.vercel.app/) |
-| 💻 GitHub Repository | [View Source Code](https://github.com/Naihaps/CurrencyX)         |
+<details>
+<summary><b>🚀 Open CurrencyX</b></summary>
 
-## 🎯 Key Features
+Visit the deployed application:
 
-\<table> \<tr> \<td width="50%">
+https://currency-converter-sage-mu.vercel.app/
 
-### 💱 Smart Conversion
+</details>
 
-Convert between multiple international currencies using exchange-rate data.
+| Resource | Access |
+|---|---|
+| Live Application | [Launch CurrencyX](https://currency-converter-sage-mu.vercel.app/) |
+| GitHub Repository | [Explore Source Code](https://github.com/Naihaps/CurrencyX) |
+| Deployment Platform | [Vercel](https://vercel.com/) |
+| Exchange Rate API | [Frankfurter API](https://frankfurter.dev/) |
 
-\</td> \<td width="50%">
+## ✨ Core Features
+
+<table>
+<tr>
+<td width="50%">
+
+### 💱 Currency Conversion
+
+Convert amounts between supported international currencies using exchange-rate data.
+
+</td>
+<td width="50%">
 
 ### 🔄 Currency Swap
 
-Instantly switch the source and destination currencies.
+Switch source and destination currencies instantly.
 
-\</td> \</tr> \<tr> \<td>
+</td>
+</tr>
+<tr>
+<td>
 
 ### ⭐ Favourite Currencies
 
-Quickly access your frequently used currencies.
+Quickly select frequently used currencies.
 
-\</td>
-\<td>
+</td>
+<td>
 
 ### 🔎 Currency Search
 
-Find currencies using their names or currency codes.
+Search for currencies using their names or currency codes.
 
-\</td> \</tr> \<tr> \<td>
+</td>
+</tr>
+<tr>
+<td>
 
-### 📊 Exchange Rate Details
+### 📊 Exchange Rate Information
 
-View conversion rates and available rate dates.
+Display conversion rates and available rate dates.
 
-\</td> \<td>
+</td>
+<td>
 
 ### 🕘 Conversion History
 
-View previous conversions saved in your browser.
+Access previous conversions stored in the browser.
 
-\</td> \</tr> \<tr> \<td>
+</td>
+</tr>
+<tr>
+<td>
 
-### 🗑️ Clear History
+### 🗑️ History Management
 
-Clear saved conversion records whenever needed.
+Clear previously saved conversion records.
 
-\</td> \<td>
+</td>
+<td>
 
-### 📱 Responsive Interface
+### 📱 Responsive Experience
 
-Enjoy a consistent experience across desktop and mobile.
+Designed to adapt to desktop, tablet, and mobile screens.
 
-\</td> \</tr> \</table>
+</td>
+</tr>
+</table>
 
-## 🛠️ Tech Stack
+## 🖥️ User Experience
 
-\<p>   \<img src="[https://skillicons.dev/icons?i=html,css,js,git,github,vscode,vercel](https://skillicons.dev/icons?i=html,css,js,git,github,vscode,vercel)" alt="Technology Stack"> \</p>
+CurrencyX is designed around three main principles:
 
-| Technology      | Purpose                       |
-| --------------- | ----------------------------- |
-| HTML5           | Website structure             |
-| CSS3            | Styling and responsive design |
-| JavaScript      | Interactive functionality     |
-| Frankfurter API | Exchange-rate data            |
-| Local Storage   | Saving conversion history     |
-| Git & GitHub    | Version control               |
-| Vercel          | Website deployment            |
+- **Simplicity:** Easy-to-understand currency conversion workflow.
+- **Accessibility:** Responsive layouts and clearly organised interface elements.
+- **Convenience:** Search, favourites, swapping, and locally saved history.
+
+## 🛠️ Technology Stack
+
+<p align="center">
+  <img src="https://skillicons.dev/icons?i=html,css,js,git,github,vscode,vercel" alt="Technologies">
+</p>
+
+| Technology | Implementation |
+|---|---|
+| HTML5 | Semantic page structure |
+| CSS3 | Responsive styling and visual design |
+| JavaScript | Application logic and DOM interactions |
+| Frankfurter API | Exchange-rate data retrieval |
+| Fetch API | External API communication |
+| Browser Local Storage | Conversion history persistence |
+| Git & GitHub | Version control and source management |
+| Vercel | Hosting and deployment |
+
+## 🏗️ Application Architecture
+
+The application follows a lightweight client-side architecture.
+
+```mermaid
+flowchart TD
+    A[User Interface] --> B[JavaScript Application]
+    B --> C[Currency Selection]
+    B --> D[Input Validation]
+    C --> E[Frankfurter API]
+    D --> E
+    E --> F[Exchange Rate Response]
+    F --> G[Conversion Calculation]
+    G --> H[Display Result]
+    H --> I[Conversion History]
+    I --> J[Browser Local Storage]
+```
+
+### Application Workflow
+
+1. User selects the source and target currencies.
+2. User enters the amount to convert.
+3. JavaScript validates the input.
+4. The application requests exchange-rate data from the API.
+5. The conversion result is calculated and displayed.
+6. Conversion history is stored locally in the browser.
+
+## 🌍 API Integration
+
+CurrencyX uses the **Frankfurter API** for exchange-rate information.
+
+**API Documentation:** https://frankfurter.dev/
+
+The application retrieves available reference exchange rates and uses them to calculate currency conversions.
+
+> Important: Reference exchange rates are not guaranteed to represent real-time foreign exchange trading prices.
 
 ## 📂 Project Structure
 
@@ -125,74 +202,116 @@ CurrencyX/
 └── UAE.webp
 ```
 
-## ⚙️ Getting Started
+## ⚙️ Installation & Setup
 
-Follow these steps to run CurrencyX locally.
+Run CurrencyX on your local machine.
 
-**1. Clone the repository**
+**Prerequisites**
+- Git
+- Visual Studio Code
+- VS Code Live Server extension
+- Internet connection for exchange-rate API requests
+
+**Step 1 — Clone the repository**
 
 ```bash
 git clone https://github.com/Naihaps/CurrencyX.git
 ```
 
-**2. Open the project folder**
+**Step 2 — Navigate to the project**
 
 ```bash
 cd CurrencyX
 ```
 
-**3. Open in VS Code**
+**Step 3 — Open the project in VS Code**
 
 ```bash
 code .
 ```
 
-**4. Run the website**
+**Step 4 — Launch the application**
 
-Open `index.html` using the VS Code Live Server extension.
+Open `index.html` using the Live Server extension.
 
-## 🌍 API Integration
+No backend server or database setup is required for the current client-side implementation.
 
-CurrencyX uses the **Frankfurter API** to retrieve exchange-rate information.
+## 🔐 Data Handling & Limitations
 
-🔗 API Documentation: [https://frankfurter.dev/](https://frankfurter.dev/)
+- Conversion history is stored in browser Local Storage.
+- Local Storage data belongs to the current browser and device.
+- Exchange-rate requests require an internet connection.
+- API availability and supported currency pairs depend on the external provider.
+- The application does not currently provide financial trading or payment services.
 
-> Note: The API provides reference exchange rates, not necessarily real-time trading prices.
+## 📸 Application Preview
 
-## 📸 Screenshots
+Screenshots help recruiters and developers understand the application without opening the live website.
 
-Add your actual website screenshots here to showcase the design.
+Add your actual screenshots to an `assets/screenshots/` folder and then replace the placeholders below.
 
-| Home Page                | Currency Converter       |
-| ------------------------ | ------------------------ |
-| Add home page screenshot | Add converter screenshot |
+| Landing Page | Converter Page |
+|---|---|
+| `assets/screenshots/home.png` | `assets/screenshots/converter.png` |
 
-## 💡 What I Learned
+<!-- Once screenshots are added, replace this section with:
+<p align="center">
+  <img src="assets/screenshots/home.png" width="48%" alt="CurrencyX Home Page">
+  <img src="assets/screenshots/converter.png" width="48%" alt="CurrencyX Converter">
+</p>
+-->
 
-- Building responsive websites using HTML and CSS.
-- JavaScript DOM manipulation and event handling.
-- Fetching data from external APIs.
-- Managing browser Local Storage.
-- Creating interactive user interfaces.
-- Using Git and GitHub for version control.
-- Deploying websites using Vercel.
+## 🧠 Engineering Skills Demonstrated
 
-## 🔮 Future Improvements
+This project demonstrates practical experience in:
 
-- [ ] Add more international currencies.
-- [ ] Add currency conversion charts.
-- [ ] Add dark/light mode switching.
-- [ ] Add downloadable conversion reports.
-- [ ] Improve accessibility and user experience.
+- Responsive front-end development.
+- JavaScript programming and DOM manipulation.
+- REST API integration and asynchronous requests.
+- Client-side data persistence.
+- User input validation and event handling.
+- Git-based version control.
+- Deployment and hosting using Vercel.
+
+## 🗺️ Development Roadmap
+
+Potential future enhancements:
+
+- [ ] Historical exchange-rate charts.
+- [ ] Additional currency support.
+- [ ] Dark and light theme options.
+- [ ] Downloadable conversion reports.
+- [ ] Improved accessibility.
+- [ ] Automated testing.
+- [ ] Enhanced error handling and loading states.
 
 ## 👩‍💻 Developer
 
-\<p align="center">   \<img src="[https://img.shields.io/badge/Developer-Naiha%20P%20S-8B5CF6?style=for-the-badge](https://img.shields.io/badge/Developer-Naiha%20P%20S-8B5CF6?style=for-the-badge)" alt="Developer"> \</p>
+<p align="center">
+  <img src="https://img.shields.io/badge/DEVELOPED_BY-Naiha%20P%20S-7657FF?style=for-the-badge" alt="Developer">
+</p>
 
-\<p align="center">   \<b>Naiha P S\</b>\<br>   B.Tech Information Technology Student \</p>
+<h3 align="center">Naiha P S</h3>
 
-\<p align="center">   \<a href="[https://github.com/Naihaps](https://github.com/Naihaps)">     \<img src="[https://img.shields.io/badge/GitHub-Naihaps-181717?style=for-the-badge&logo=github](https://img.shields.io/badge/GitHub-Naihaps-181717?style=for-the-badge\&logo=github)" alt="GitHub">   \</a>   \<a href="[https://currency-converter-sage-mu.vercel.app/](https://currency-converter-sage-mu.vercel.app/)">     \<img src="[https://img.shields.io/badge/Portfolio-CurrencyX-7C3AED?style=for-the-badge&logo=vercel](https://img.shields.io/badge/Portfolio-CurrencyX-7C3AED?style=for-the-badge\&logo=vercel)" alt="Website">   \</a> \</p>
+<p align="center">
+  B.Tech Information Technology Student
+</p>
+
+<p align="center">
+  <a href="https://github.com/Naihaps">
+    <img src="https://img.shields.io/badge/GitHub-Profile-181717?style=for-the-badge&logo=github" alt="GitHub Profile">
+  </a>
+  <a href="https://currency-converter-sage-mu.vercel.app/">
+    <img src="https://img.shields.io/badge/Live_Project-CurrencyX-7657FF?style=for-the-badge&logo=vercel" alt="Live Project">
+  </a>
+</p>
 
 ---
 
-\<p align="center">   ⭐ If you like CurrencyX, give this repository a star!   \<br>\<br>   \<b>CurrencyX — Money Moves. So Should You. 🌍\</b> \</p>
+<p align="center">
+  <b>⭐ If you find this project interesting, consider giving it a star!</b>
+</p>
+
+<p align="center">
+  <i>CurrencyX — Money Moves. So Should You. 🌍</i>
+</p>
