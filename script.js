@@ -245,3 +245,30 @@ clearHistoryButton.addEventListener("click", function () {
 
 updateFlags();
 displayHistory();
+// FAVOURITE CURRENCY FUNCTIONALITY
+
+document.querySelectorAll(".favorite-btn").forEach(button => {
+
+    button.addEventListener("click", function () {
+
+        const currency = this.dataset.currency;
+
+        if (from) {
+            from.value = currency;
+        }
+
+        if (to) {
+            to.value = currency === "INR" ? "USD" : "INR";
+        }
+
+        updateFlags();
+
+        document.querySelectorAll(".favorite-btn").forEach(btn => {
+            btn.classList.remove("active-favorite");
+        });
+
+        this.classList.add("active-favorite");
+
+    });
+
+});
