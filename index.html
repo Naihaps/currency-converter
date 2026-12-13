@@ -1,22 +1,187 @@
+
 <!DOCTYPE html>
-<html>
-    <head>
-        <title>currency converter</title>
-    </head>
-    <body style="background-image: url(image.jpeg);">
-        
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="CurrencyX - A smart currency converter with updated exchange rates.">
+    <title>CurrencyX | Smart Currency Converter</title>
 
-        <div id="container">
-            <div id="box">
-                <h1> welcome to currency converter</h1>
-                <p>click here to convert currency</p>
-                <a href="converter.html">click here</a>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<header class="navbar">
+    <a href="index.html" class="logo">
+        <span class="logo-icon">$</span>
+        <span>Currency<span class="logo-highlight">X</span></span>
+    </a>
+
+    <nav>
+        <a href="index.html" class="active">Home</a>
+        <a href="#features">Features</a>
+        <a href="#about">About</a>
+    </nav>
+
+    <a href="converter.html" class="nav-button">Get Started →</a>
+</header>
+
+<main>
+
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <span class="tag">SMART & SIMPLE CURRENCY CONVERSION</span>
+
+            <h1>
+                Convert Your Money.
+                <span>Explore The World.</span>
+            </h1>
+
+            <p>
+                Discover a smarter way to convert currencies.
+                Get updated exchange rates and convert between
+                international currencies with ease.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="converter.html" class="primary-button">Convert Currency →</a>
+                <a href="#features" class="secondary-button">Explore Features</a>
             </div>
-        </div>
-        
-        
-        
-        <link rel="stylesheet" href="style.css">
 
-    </body>
+            <div class="hero-stats">
+                <div>
+                    <h3>10+</h3>
+                    <p>Supported Currencies</p>
+                </div>
+
+                <div>
+                    <h3>Live</h3>
+                    <p>Exchange Rate API</p>
+                </div>
+
+                <div>
+                    <h3>Easy</h3>
+                    <p>Simple Interface</p>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="hero-visual">
+
+            <div class="floating-card">
+
+                <div class="card-top">
+                    <span>Currency Exchange</span>
+                    <span class="live-dot"></span>
+                </div>
+
+                <div class="currency-item">
+                    <div class="currency-symbol">₹</div>
+                    <div>
+                        <h3>INR</h3>
+                        <p>Indian Rupee</p>
+                    </div>
+                    <span class="currency-code">IN</span>
+                </div>
+
+                <div class="exchange-icon">↕</div>
+
+                <div class="currency-item">
+                    <div class="currency-symbol dollar">$</div>
+                    <div>
+                        <h3>USD</h3>
+                        <p>US Dollar</p>
+                    </div>
+                    <span class="currency-code">US</span>
+                </div>
+
+                <div class="card-footer">
+                    <span>Ready to convert?</span>
+                    <a href="converter.html">Start →</a>
+                </div>
+
+            </div>
+
+            <div class="circle circle-one"></div>
+            <div class="circle circle-two"></div>
+
+        </div>
+
+    </section>
+
+
+    <section class="features" id="features">
+
+        <div class="section-heading">
+            <span class="tag">WHAT WE OFFER</span>
+            <h2>Everything You Need</h2>
+            <p>Simple tools to make currency conversion easier.</p>
+        </div>
+
+        <div class="feature-container">
+
+            <div class="feature-card">
+                <div class="feature-icon">↔</div>
+                <h3>Easy Conversion</h3>
+                <p>Convert between different currencies with a simple interface.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">◎</div>
+                <h3>Multiple Currencies</h3>
+                <p>Explore international currencies in one place.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">⚡</div>
+                <h3>Updated Rates</h3>
+                <p>Retrieve exchange-rate reference data through an API.</p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <section class="about" id="about">
+
+        <div class="about-content">
+            <span class="tag">ABOUT THE PROJECT</span>
+
+            <h2>Currency Conversion Made Simple</h2>
+
+            <p>
+                CurrencyX is a user-friendly currency converter
+                developed using HTML, CSS and JavaScript.
+                It uses an exchange-rate API, supports multiple
+                currencies and stores recent conversions.
+            </p>
+
+            <a href="converter.html" class="primary-button">Try It Now →</a>
+        </div>
+
+    </section>
+
+</main>
+
+
+<footer class="footer">
+
+    <div class="logo">
+        <span class="logo-icon">$</span>
+        <span>Currency<span class="logo-highlight">X</span></span>
+    </div>
+
+    <p>© 2026 CurrencyX. Built with HTML, CSS and JavaScript.</p>
+
+</footer>
+
+</body>
 </html>

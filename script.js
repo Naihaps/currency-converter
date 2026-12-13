@@ -1,215 +1,326 @@
-function convertCurrency(){
-    var amount=document.getElementById("amt").value;
-    var from=document.getElementById("from").value;
-    var to=document.getElementById("to").value;
-    var rates={
 
-        INR:{
-            USD: 0.011,
-            EUR: 0.0095,
-            GBP: 0.0082,
-            JPY: 1.75,
-            AUD: 0.016,
-            CAD: 0.015,
-            CHF: 0.0090,
-            CNY: 0.079,
-            AED: 0.043,
-            INR: 1
-        },
-        USD:{
-            INR: 88,
-            EUR: 0.86,
-            GBP: 0.74,
-            JPY: 154,
-            AUD: 1.52,
-            CAD: 1.38,
-            CHF: 0.79,
-            CNY: 7.10,
-            AED: 3.67,
-            USD: 1
-        },
-        EUR:{
-            INR: 103,
-            USD: 1.16,
-            GBP: 0.86,
-            JPY: 179,
-            AUD: 1.77,
-            CAD: 1.60,
-            CHF: 0.92,
-            CNY: 8.25,
-            AED: 4.27,
-            EUR: 1
-        },
-        GBP:{
-            INR: 119,
-            USD: 1.35,
-            EUR: 1.16,
-            JPY: 208,
-            AUD: 2.06,
-            CAD: 1.86,
-            CHF: 1.07,
-            CNY: 9.58,
-            AED: 4.95,
-            GBP: 1
-        },
-        JPY:{
-            INR: 0.57,
-            USD: 0.0065,
-            EUR: 0.0056,
-            GBP: 0.0048,
-            AUD: 0.0099,
-            CAD: 0.0090,
-            CHF: 0.0051,
-            CNY: 0.046,
-            AED: 0.024,
-            JPY: 1
-        },
-        AUD:{
-            INR: 58,
-            USD: 0.66,
-            EUR: 0.56,
-            GBP: 0.49,
-            JPY: 101,
-            CAD: 0.90,
-            CHF: 0.52,
-            CNY: 4.67,
-            AED: 2.42,
-            AUD: 1
-        },
-        CAD:{
-            INR: 64,
-            USD: 0.72,
-            EUR: 0.63,
-            GBP: 0.54,
-            JPY: 112,
-            AUD: 1.11,
-            CHF: 0.57,
-            CNY: 5.14,
-            AED: 2.65,
-            CAD: 1
-        },
-        CHF: {
-            INR: 98,
-            USD: 1.27,
-            EUR: 1.09,
-            GBP: 0.93,
-            JPY: 195,
-            AUD: 1.92,
-            CAD: 1.75,
-            CNY: 8.99,
-            AED: 4.65,
-            CHF: 1
-        },
-        CNY:{
-            INR: 12.5,
-            USD: 0.14,
-            EUR: 0.12,
-            GBP: 0.10,
-            JPY: 21.7,
-            AUD: 0.21,
-            CAD: 0.19,
-            CHF: 0.11,
-            AED: 0.52,
-            CNY: 1
-        },
-        AED:{
-            INR: 24,
-            USD: 0.27,
-            EUR: 0.23,
-            GBP: 0.20,
-            JPY: 42,
-            AUD: 0.41,
-            CAD: 0.38,
-            CHF: 0.22,
-            CNY: 1.93,
-            AED: 1
-        }
-    };
+// ======================================
+// CURRENCY X - LIVE CURRENCY CONVERTER
+// ======================================
 
-    var result = amount * rates[from][to];
-    document.getElementById("result").innerHTML=
-        `${amount} ${from} = ${result} ${to}`;
+const API_URL = "https://api.frankfurter.dev/v2/rate";
+
+const flags = {
+    INR: "india.webp",
+    USD: "us.webp",
+    EUR: "eur.webp",
+    GBP: "uk.webp",
+    JPY: "japan.webp",
+    AUD: "Australia.webp",
+    CAD: "Canada.webp",
+    CHF: "switz.webp",
+    CNY: "China.webp",
+    AED: "UAE.webp"
+};
+
+
+// HTML ELEMENTS
+
+const amountInput = document.getElementById("amt");
+const fromSelect = document.getElementById("from");
+const toSelect = document.getElementById("to");
+
+const resultElement = document.getElementById("result");
+const convertButton = document.getElementById("btn");
+const swapButton = document.getElementById("swap");
+
+const leftImage = document.getElementById("leftimage");
+const rightImage = document.getElementById("rightimage");
+
+const historyElement = document.getElementById("history");
+const clearButton = document.getElementById("clear-history");
+const rateStatus = document.getElementById("rate-status");
+
+
+// ======================================
+// UPDATE FLAGS
+// ======================================
+
+function updateFlags() {
+
+    leftImage.src = flags[fromSelect.value];
+    leftImage.alt = fromSelect.value + " flag";
+
+    rightImage.src = flags[toSelect.value];
+    rightImage.alt = toSelect.value + " flag";
 }
 
-var button=document.getElementById("btn")
-button.addEventListener("click",function(){
-    var amount=document.getElementById("amt").value;
-    if(amount=="")
-        alert("please enter amount")
-})
 
-    
+// ======================================
+// CURRENCY CONVERSION
+// ======================================
 
-var from = document.getElementById("from");
-var leftimage=document.getElementById("leftimage")
+async function convertCurrency() {
 
-from.addEventListener("click", function() {
-    //if(leftimage.style.display=="none")
-    if(from.value == "INR"){
-        leftimage.setAttribute("src","india.webp" )
-    }
-    else if(from.value== "USD") {
-        leftimage.setAttribute("src","us.webp");
-    }
-    else if(from.value== "EUR") {
-        leftimage.setAttribute("src","eur.webp");
-    }
-    else if(from.value== "GBP") {
-        leftimage.setAttribute("src","uk.webp");
-    }
-    else if(from.value== "JPY") {
-        leftimage.setAttribute("src","japan.webp");
-    }
-    else if(from.value== "AUD") {
-        leftimage.setAttribute("src","Australia.webp");
-    }
-    else if(from.value== "CAD") {
-        leftimage.setAttribute("src","Canada.webp");
-    }
-    else if(from.value== "CHF") {
-        leftimage.setAttribute("src","switz.webp");
-    }
-    else if(from.value== "CNY") {
-        leftimage.setAttribute("src","China.webp");
-    }
-    else if(from.value== "AED") {
-        leftimage.setAttribute("src","UAE.webp");
-    }
-});
-    
- var to= document.getElementById("to");
-var rightimage=document.getElementById("rightimage")
+    const amountText = amountInput.value.trim();
+    const amount = Number(amountText);
 
-to.addEventListener("click", function() {
-    //if(leftimage.style.display=="none")
-    if(to.value == "INR"){
-        rightimage.setAttribute("src","india.webp" )
+    const from = fromSelect.value;
+    const to = toSelect.value;
+
+    if (
+        amountText === "" ||
+        !Number.isFinite(amount) ||
+        amount <= 0
+    ) {
+
+        resultElement.textContent =
+            "Please enter a valid amount greater than zero.";
+
+        return;
     }
-    else if(to.value== "USD") {
-        rightimage.setAttribute("src","us.webp");
+
+
+    // SAME CURRENCY
+
+    if (from === to) {
+
+        resultElement.textContent =
+            `${amount.toLocaleString("en-IN")} ${from} = ${amount.toLocaleString("en-IN")} ${to}`;
+
+        rateStatus.textContent = "Exchange rate: 1";
+
+        saveHistory(amount, from, amount, to);
+
+        return;
     }
-    else if(to.value== "EUR") {
-        rightimage.setAttribute("src","eur.webp");
+
+
+    // LOADING
+
+    convertButton.disabled = true;
+    convertButton.textContent = "Fetching exchange rate...";
+
+    resultElement.textContent = "Loading...";
+
+    rateStatus.textContent = "Connecting to exchange rate service...";
+
+
+    try {
+
+        const url =
+            `${API_URL}/${from.toLowerCase()}/${to.toLowerCase()}`;
+
+        const response = await fetch(url);
+
+        if (!response.ok) {
+            throw new Error("Exchange rate unavailable.");
+        }
+
+        const data = await response.json();
+
+        const exchangeRate = Number(data.rate);
+
+        if (!Number.isFinite(exchangeRate) || exchangeRate <= 0) {
+            throw new Error("Invalid exchange rate.");
+        }
+
+        const convertedAmount = amount * exchangeRate;
+
+
+        // DISPLAY RESULT
+
+        resultElement.textContent =
+            `${amount.toLocaleString("en-IN")} ${from} = ${convertedAmount.toLocaleString(
+                "en-IN",
+                {
+                    minimumFractionDigits: 2,
+                    maximumFractionDigits: 4
+                }
+            )} ${to}`;
+
+
+        // RATE DETAILS
+
+        rateStatus.textContent =
+            `1 ${from} = ${exchangeRate.toFixed(6)} ${to} | Rate date: ${data.date}`;
+
+
+        // SAVE HISTORY
+
+        saveHistory(amount, from, convertedAmount, to);
+
+
+    } catch (error) {
+
+        console.error(error);
+
+        resultElement.textContent =
+            "Unable to fetch exchange rates. Please try again.";
+
+        rateStatus.textContent =
+            "Check your internet connection or try another currency pair.";
+
+    } finally {
+
+        convertButton.disabled = false;
+        convertButton.textContent = "Convert Currency →";
+
     }
-    else if(to.value== "GBP") {
-        rightimage.setAttribute("src","uk.webp");
+
+}
+
+
+// ======================================
+// SWAP CURRENCIES
+// ======================================
+
+function swapCurrencies() {
+
+    const previousFrom = fromSelect.value;
+
+    fromSelect.value = toSelect.value;
+    toSelect.value = previousFrom;
+
+    updateFlags();
+
+    if (amountInput.value.trim() !== "") {
+        convertCurrency();
     }
-    else if(to.value== "JPY") {
-        rightimage.setAttribute("src","japan.webp");
+
+}
+
+
+// ======================================
+// GET HISTORY
+// ======================================
+
+function getHistory() {
+
+    try {
+
+        const history = JSON.parse(
+            localStorage.getItem("currencyHistory")
+        );
+
+        return Array.isArray(history) ? history : [];
+
+    } catch (error) {
+
+        return [];
+
     }
-    else if(to.value== "AUD") {
-        rightimage.setAttribute("src","Australia.webp");
+
+}
+
+
+// ======================================
+// SAVE HISTORY
+// ======================================
+
+function saveHistory(amount, from, converted, to) {
+
+    let history = getHistory();
+
+    history.unshift({
+
+        amount: amount,
+        from: from,
+        converted: converted,
+        to: to,
+        date: new Date().toLocaleString()
+
+    });
+
+    history = history.slice(0, 10);
+
+    try {
+
+        localStorage.setItem(
+            "currencyHistory",
+            JSON.stringify(history)
+        );
+
+    } catch (error) {
+
+        console.error("Unable to save history:", error);
+
     }
-    else if(to.value== "CAD") {
-        rightimage.setAttribute("src","Canada.webp");
+
+    displayHistory();
+
+}
+
+
+// ======================================
+// DISPLAY HISTORY
+// ======================================
+
+function displayHistory() {
+
+    if (!historyElement) return;
+
+    const history = getHistory();
+
+    historyElement.innerHTML = "";
+
+    if (history.length === 0) {
+
+        historyElement.textContent =
+            "No conversion history yet.";
+
+        return;
+
     }
-    else if(to.value== "CHF") {
-        rightimage.setAttribute("src","switz.webp");
-    }
-    else if(to.value== "CNY") {
-        rightimage.setAttribute("src","China.webp");
-    }
-    else if(to.value== "AED") {
-        rightimage.setAttribute("src","UAE.webp");
-    }
-});
+
+    history.forEach(item => {
+
+        const div = document.createElement("div");
+
+        div.className = "history-item";
+
+        div.textContent =
+            `${item.amount} ${item.from} → ${Number(item.converted).toFixed(2)} ${item.to} | ${item.date}`;
+
+        historyElement.appendChild(div);
+
+    });
+
+}
+
+
+// ======================================
+// CLEAR HISTORY
+// ======================================
+
+function clearHistory() {
+
+    localStorage.removeItem("currencyHistory");
+
+    displayHistory();
+
+    resultElement.textContent =
+        "Conversion history cleared.";
+
+    rateStatus.textContent = "";
+
+}
+
+
+// ======================================
+// EVENT LISTENERS
+// ======================================
+
+convertButton.addEventListener("click", convertCurrency);
+
+fromSelect.addEventListener("change", updateFlags);
+
+toSelect.addEventListener("change", updateFlags);
+
+swapButton.addEventListener("click", swapCurrencies);
+
+clearButton.addEventListener("click", clearHistory);
+
+
+// ======================================
+// INITIALIZE
+// ======================================
+
+updateFlags();
+
+displayHistory();
